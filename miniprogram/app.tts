@@ -1,0 +1,13 @@
+// 抖音小程序入口
+App({
+  globalData: {
+    userInfo: null,
+  },
+
+  onLaunch() {
+    // 抖音用户登录: tt.login 拿 code, 换 openid (后端做)
+    // 这里只做环境检查
+    const systemInfo = tt.getSystemInfoSync();
+    console.log('system:', systemInfo.platform, systemInfo.version);
+  },
+});

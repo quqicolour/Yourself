@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- 顶部进度 -->
+  <view class="progress-section">
+    <view class="progress-top">
+      <view class="quiz-back-btn {{currentIndex === 0 ? 'first' : ''}}" bindtap="onBack">
+        <text class="quiz-back-icon">←</text>
+        <text>{{currentIndex === 0 ? '返回选择' : '上一题'}}</text>
+      </view>
+      <view class="progress-meta">
+        <text class="progress-current">{{currentIndex + 1}}</text>
+        <text class="progress-divider">/</text>
+        <text class="progress-total">{{total}}</text>
+      </view>
+    </view>
+    <view class="progress-track">
+      <view class="progress-bar" style="width: {{progress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 题目卡 (玻璃拟态) -->
+  <view class="question-card glass fade-in" tt:if="{{currentQuestion}}" key="{{currentQuestion.id}}">
+    <view class="q-index">第 {{currentIndex + 1}} 题</view>
+    <text class="q-text">{{currentQuestion.text}}</text>
+
+    <view class="options" tt:if="{{!currentQuestion.scale}}">
+      <view
+        class="option glass {{currentAnswer === 0 ? 'selected' : ''}}"
+        bindtap="onSelect"
+        data-choice="0"
+      >
+        <view class="option-marker">
+          <text class="option-letter">A</text>
+        </view>
+        <text class="option-text">{{currentQuestion.options[0]}}</text>
+        <view class="option-check {{currentAnswer === 0 ? 'show' : ''}}">
+          <text>✓</text>
+        </view>
+      </view>
+
+      <view
+        class="option glass {{currentAnswer === 1 ? 'selected' : ''}}"
+        bindtap="onSelect"
+        data-choice="1"
+      >
+        <view class="option-marker">
+          <text class="option-letter">B</text>
+        </view>
+        <text class="option-text">{{currentQuestion.options[1]}}</text>
+        <view class="option-check {{currentAnswer === 1 ? 'show' : ''}}">
+          <text>✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 李克特 5 点 -->
+    <view class="likert" tt:if="{{currentQuestion.scale}}">
+      <view
+        class="likert-item {{currentAnswer === idx + 1 ? 'selected' : ''}}"
+        tt:for="{{likertLabels}}"
+        tt:for-index="idx"
+        tt:key="idx"
+        bindtap="onSelect"
+        data-choice="{{idx + 1}}"
+      >
+        <view class="likert-dot">
+          <view class="likert-dot-inner {{currentAnswer === idx + 1 ? 'show' : ''}}"></view>
+        </view>
+        <text class="likert-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="nav-bar">
+    <view
+      class="nav-btn ghost {{currentIndex === 0 ? 'disabled' : ''}}"
+      bindtap="onPrev"
+    >
+      <text class="nav-icon">←</text>
+      <text>上一题</text>
+    </view>
+    <view tt:if="{{currentIndex === total - 1}}" class="nav-btn-result" bindtap="onNext">
+      <text class="nav-result-text">查看结果</text>
+      <text class="nav-result-icon">→</text>
+    </view>
+    <view tt:else class="nav-btn-next" bindtap="onNext">
+      <text class="nav-next-text">下一题</text>
+      <text class="nav-next-icon">→</text>
+    </view>
+  </view>
+</view>

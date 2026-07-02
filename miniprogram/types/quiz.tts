@@ -1,0 +1,62 @@
+export type QuizType =
+  | 'mbti'
+  | 'sbti'
+  | 'attachment'
+  | 'split'
+  | 'sleep'
+  | 'wellness';
+
+export const QUIZ_META: Record<QuizType, { name: string; poolSize: number; pickSize: number[]; desc: string }> = {
+  mbti: { name: 'MBTI 性格类型', poolSize: 200, pickSize: [60, 80], desc: '基于 4 维度人格倾向的参考性测试' },
+  sbti: { name: 'SBTI 性格类型', poolSize: 150, pickSize: [50], desc: '5 维度人格倾向参考' },
+  attachment: { name: '依恋类型倾向', poolSize: 100, pickSize: [40], desc: '亲密关系中的依恋模式倾向' },
+  split: { name: '自我觉察倾向', poolSize: 100, pickSize: [40], desc: '内在一致性倾向参考' },
+  sleep: { name: '睡眠质量评估', poolSize: 80, pickSize: [30], desc: '近 2 周睡眠情况参考' },
+  wellness: { name: '心理健康建议', poolSize: 20, pickSize: [20], desc: '短问卷, 给出日常建议' },
+};
+
+export interface BaseQuestion {
+  id: string;
+  text: string;
+  options: string[];
+  scale?: number;
+}
+
+export interface StartQuizRes {
+  quizId: string;
+  questions: BaseQuestion[];
+  total: number;
+}
+
+export interface Answer {
+  qid: string;
+  choice: number;
+}
+
+export interface SubmitQuizReq {
+  quizId: string;
+  answers: Answer[];
+  openid?: string;
+}
+
+export interface DimensionScore {
+  name: string;
+  left: number;
+  right: number;
+  dominant: 'left' | 'right' | 'middle';
+  percent: number;
+  leftLabel?: string;
+  rightLabel?: string;
+}
+
+export interface QuizResult {
+  quizId: string;
+  type: QuizType;
+  code: string;
+  codeName: string;
+  dimensions: DimensionScore[];
+  analysis: string;
+  suggestions: string[];
+  disclaimer: string;
+  shareText: string;
+}

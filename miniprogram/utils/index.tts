@@ -1,0 +1,39 @@
+/**
+ * 工具函数
+ */
+
+/** 安全获取 storage */
+export function getStorage<T>(key: string, defaultValue: T): T {
+  try {
+    const v = tt.getStorageSync(key);
+    return v === '' || v === undefined || v === null ? defaultValue : (v as T);
+  } catch {
+    return defaultValue;
+  }
+}
+
+/** 设置 storage */
+export function setStorage(key: string, value: any): void {
+  try {
+    tt.setStorageSync(key, value);
+  } catch (e) {
+    console.warn('setStorage failed:', key, e);
+  }
+}
+
+/** 移除 storage */
+export function removeStorage(key: string): void {
+  try {
+    tt.removeStorageSync(key);
+  } catch {}
+}
+
+/** 触感反馈 (轻) */
+export function hapticLight(): void {
+  try { tt.vibrateShort?.({ type: 'light' }); } catch {}
+}
+
+/** 触感反馈 (中) */
+export function hapticMedium(): void {
+  try { tt.vibrateShort?.({ type: 'medium' }); } catch {}
+}

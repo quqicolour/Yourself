@@ -1,0 +1,109 @@
+<view class="container" tt:if="{{result}}">
+  <!-- Hero 区 -->
+  <view class="hero">
+    <view class="hero-orb hero-orb-1"></view>
+    <view class="hero-orb hero-orb-2"></view>
+
+    <view class="hero-content">
+      <view class="result-badge">
+        <text>✨ 你的测试结果</text>
+      </view>
+      <text class="result-code">{{result.code}}</text>
+      <text class="result-name">{{result.codeName}}</text>
+    </view>
+  </view>
+
+  <!-- 维度比例 -->
+  <view class="card dimensions-card" tt:if="{{result.dimensions.length > 1}}">
+    <view class="card-header">
+      <text class="card-title">维度倾向</text>
+      <text class="card-subtitle">数字代表倾向强度</text>
+    </view>
+    <view class="dim-list">
+      <view class="dim-row" tt:for="{{result.dimensions}}" tt:key="name">
+        <view class="dim-labels">
+          <text class="dim-side left {{item.dominant === 'left' ? 'active' : ''}}">{{item.leftLabel}}</text>
+          <text class="dim-divider">·</text>
+          <text class="dim-side right {{item.dominant === 'right' ? 'active' : ''}}">{{item.rightLabel}}</text>
+        </view>
+        <view class="dim-bar">
+          <view class="dim-bar-bg">
+            <view class="dim-bar-fill {{item.dominant === 'left' ? 'left' : 'right'}}" style="width: {{item.dominant === 'left' ? item.left : item.right}}%"></view>
+            <view class="dim-bar-mid"></view>
+          </view>
+        </view>
+        <view class="dim-percent">
+          <text class="percent-num">{{item.dominant === 'left' ? item.left : item.right}}</text>
+          <text class="percent-sign">%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 通用问卷得分 -->
+  <view class="card score-card" tt:if="{{result.dimensions.length === 1}}">
+    <text class="card-title">你的得分</text>
+    <text class="score-value">{{result.dimensions[0].percent}}</text>
+    <text class="score-suffix">/ 5.0</text>
+    <text class="score-desc">分数越高, 倾向越强</text>
+  </view>
+
+  <!-- 分析 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-icon">📊</view>
+      <text class="card-title">结果解读</text>
+    </view>
+    <text class="card-text">{{result.analysis}}</text>
+  </view>
+
+  <!-- 建议 -->
+  <view class="card" tt:if="{{result.suggestions.length > 0}}">
+    <view class="card-header">
+      <view class="card-icon">💡</view>
+      <text class="card-title">参考建议</text>
+    </view>
+    <view class="suggestion" tt:for="{{result.suggestions}}" tt:key="*this" tt:for-index="i">
+      <view class="suggestion-num">
+        <text>{{i + 1}}</text>
+      </view>
+      <text class="suggestion-text">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 强制免责 -->
+  <view class="disclaimer">
+    <view class="disclaimer-icon">⚠️</view>
+    <text class="disclaimer-text">{{result.disclaimer}}</text>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions">
+    <view class="action-btn primary" bindtap="onShare">
+      <text class="action-emoji">📤</text>
+      <text>分享结果</text>
+    </view>
+    <view class="action-row">
+      <view class="action-btn ghost" bindtap="onExportText">
+        <text class="action-emoji">TXT</text>
+        <text>导出文本</text>
+      </view>
+      <view class="action-btn ghost" bindtap="onRetry">
+        <text class="action-emoji">🔄</text>
+        <text>再做一次</text>
+      </view>
+      <view class="action-btn ghost" bindtap="onHome">
+        <text class="action-emoji">🏠</text>
+        <text>回首页</text>
+      </view>
+    </view>
+    <view class="feedback-link" bindtap="onFeedback">
+      <text>意见反馈</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading" tt:else>
+  <view class="loading-spinner"></view>
+  <text>加载中...</text>
+</view>

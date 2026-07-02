@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="header">
+    <text class="title">意见反馈</text>
+    <text class="subtitle">告诉我们哪里不好用、哪里看不清，或你希望增加什么内容。</text>
+  </view>
+
+  <view class="feedback-card">
+    <text class="field-label">反馈内容</text>
+    <textarea
+      class="feedback-input"
+      placeholder="例如：某个按钮看不清、题目跳转太快、结果建议不够具体..."
+      maxlength="500"
+      value="{{content}}"
+      bindinput="onContentInput"
+    />
+    <view class="input-meta">
+      <text>{{content.length}} / 500</text>
+    </view>
+
+    <text class="field-label">联系方式（选填）</text>
+    <input
+      class="contact-input"
+      placeholder="微信 / 手机 / 邮箱，方便后续联系"
+      value="{{contact}}"
+      bindinput="onContactInput"
+    />
+
+    <view class="context" tt:if="{{quizId || quizType}}">
+      <text>关联测试：{{quizType || '未知类型'}}</text>
+      <text tt:if="{{quizId}}">ID：{{quizId}}</text>
+    </view>
+
+    <view class="primary-btn {{canSubmit ? '' : 'disabled'}}" bindtap="onSubmit">
+      <text>发送邮件反馈</text>
+    </view>
+  </view>
+
+  <view class="history-card" tt:if="{{history.length}}">
+    <view class="history-head">
+      <text class="history-title">已保存反馈</text>
+      <view class="copy-btn" bindtap="onCopyAll">
+        <text>复制全部</text>
+      </view>
+    </view>
+
+    <view class="history-item" tt:for="{{history}}" tt:key="id">
+      <text class="history-content">{{item.content}}</text>
+      <text class="history-time">{{item.createdAtText}}</text>
+    </view>
+  </view>
+</view>

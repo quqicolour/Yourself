@@ -1,0 +1,74 @@
+<view class="container">
+  <!-- 顶部装饰 -->
+  <view class="bg-deco">
+    <view class="deco-blob blob-1"></view>
+    <view class="deco-blob blob-2"></view>
+  </view>
+
+  <view class="header fade-in">
+    <view class="quiz-icon-large" style="background: {{quizGradient}}">
+      <text class="quiz-emoji">{{quizEmoji}}</text>
+    </view>
+    <text class="quiz-name">{{quizName}}</text>
+    <text class="quiz-desc">{{quizDesc}}</text>
+  </view>
+
+  <!-- 题目数量选择 -->
+  <view class="picker-section fade-in">
+    <text class="section-title">选择题目数量</text>
+    <text class="section-subtitle">不同题数对应不同测试时长</text>
+
+    <view class="size-options">
+      <view
+        class="size-card {{selectedSize === item.value ? 'active' : ''}}"
+        tt:for="{{sizeOptions}}"
+        tt:key="value"
+        data-size="{{item.value}}"
+        bindtap="onSelectSize"
+      >
+        <view class="size-radio">
+          <view class="size-radio-inner {{selectedSize === item.value ? 'checked' : ''}}"></view>
+        </view>
+        <view class="size-content">
+          <view class="size-top">
+            <text class="size-value">{{item.value}}</text>
+            <text class="size-unit">题</text>
+            <view class="size-badge {{item.badgeClass}}">
+              <text>{{item.badge}}</text>
+            </view>
+          </view>
+          <text class="size-meta">{{item.time}} · {{item.tag}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="info-card glass fade-in">
+    <view class="info-icon">💡</view>
+    <view class="info-content">
+      <text class="info-title">测试须知</text>
+      <text class="info-text">请根据第一直觉作答, 中途不要反复思考. 答案没有对错, 只有倾向.</text>
+    </view>
+  </view>
+
+  <!-- 开始按钮 -->
+  <view class="action-area">
+    <view
+      tt:if="{{canStart}}"
+      class="start-btn-ready"
+      bindtap="onStart"
+    >
+      <text class="start-text-ready">开始测试</text>
+      <text class="start-arrow-ready">→</text>
+    </view>
+    <view
+      tt:else
+      class="start-btn-muted"
+      bindtap="onStart"
+    >
+      <text class="start-text-muted">{{starting ? '准备中' : '开始测试'}}</text>
+      <text class="start-arrow-muted">{{starting ? '…' : '→'}}</text>
+    </view>
+  </view>
+</view>

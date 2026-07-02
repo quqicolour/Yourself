@@ -1,0 +1,98 @@
+/**
+ * 全局设计 token
+ * 颜色: 柔和青绿 + 暖珊瑚主题 (现代 / 心理 / 治愈)
+ * 字体: 系统默认 + 数字用大号
+ * 间距: 8rpx 基准
+ */
+
+:root {
+  /* 主色 */
+  --color-primary: #2f8f83;
+  --color-primary-dark: #1f6f68;
+  --color-primary-light: #9fd6cd;
+  --color-accent: #e97661;
+  --color-accent-light: #f4b4a5;
+  --color-press: #b85d4d;
+  --color-press-bg: rgba(233, 118, 97, 0.12);
+  --color-press-border: rgba(233, 118, 97, 0.28);
+
+  /* 渐变 */
+  --gradient-hero: linear-gradient(135deg, #4f9c91 0%, #6574b8 54%, #e9a06f 100%);
+  --gradient-card: linear-gradient(135deg, rgba(47, 143, 131, 0.1) 0%, rgba(233, 118, 97, 0.08) 100%);
+  --gradient-button: linear-gradient(135deg, #2f8f83 0%, #5d8bc8 100%);
+  --gradient-button-hover: linear-gradient(135deg, #26766d 0%, #4f76ad 100%);
+  --gradient-success: linear-gradient(135deg, #3fa47d 0%, #8ac6a4 100%);
+
+  /* 中性色 */
+  --color-text: #26313d;
+  --color-text-soft: #64716f;
+  --color-text-muted: #98a29f;
+  --color-bg: #f7f8f4;
+  --color-card: #ffffff;
+  --color-border: rgba(47, 143, 131, 0.12);
+
+  /* 阴影 */
+  --shadow-sm: 0 1rpx 3rpx rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4rpx 14rpx rgba(37, 79, 75, 0.08);
+  --shadow-lg: 0 12rpx 34rpx rgba(37, 79, 75, 0.12);
+  --shadow-glow: 0 0 40rpx rgba(47, 143, 131, 0.22);
+
+  /* 圆角 */
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-full: 9999rpx;
+
+  /* 间距 */
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 48rpx;
+  --space-2xl: 64rpx;
+
+  /* 字号 */
+  --font-xs: 22rpx;
+  --font-sm: 26rpx;
+  --font-base: 30rpx;
+  --font-md: 34rpx;
+  --font-lg: 42rpx;
+  --font-xl: 56rpx;
+  --font-2xl: 80rpx;
+  --font-hero: 120rpx;
+}
+
+/* 通用样式 */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.text-gradient {
+  background: var(--gradient-button);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.fade-in {
+  animation: fadeIn 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

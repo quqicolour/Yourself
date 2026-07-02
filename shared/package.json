@@ -1,0 +1,11 @@
+{
+  "name": "@yourself/shared",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./types.ts",
+  "exports": {
+    ".": "./types.ts",
+    "./types": "./types.ts",
+    "./*": "./*"
+  }
+}

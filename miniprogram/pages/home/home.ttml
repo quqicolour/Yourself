@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- Banner 区域 -->
+  <view class="hero banner-hero">
+    <ad tt:if="{{adUnitId}}" class="ad-banner" unit-id="{{adUnitId}}"></ad>
+    <swiper
+      tt:else
+      class="banner-swiper"
+      indicator-dots="{{true}}"
+      autoplay="{{true}}"
+      circular="{{true}}"
+      interval="{{3600}}"
+      duration="{{520}}"
+    >
+      <swiper-item tt:for="{{banners}}" tt:key="title">
+        <view class="banner-content {{item.theme}}">
+          <view class="banner-copy">
+            <text class="banner-eyebrow">{{item.label}}</text>
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-desc">{{item.desc}}</text>
+          </view>
+          <view class="banner-badge">
+            <text>{{item.badge}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer-card fade-in">
+    <view class="disclaimer-icon">
+      <text>ℹ️</text>
+    </view>
+    <text class="disclaimer-text">本平台所有测试结果仅供个人兴趣参考, 不构成医学诊断或心理治疗建议</text>
+  </view>
+
+  <!-- 测试卡片 -->
+  <view class="quiz-list">
+    <view
+      class="quiz-card glass fade-in {{item.delay}}"
+      tt:for="{{quizList}}"
+      tt:key="type"
+      data-type="{{item.type}}"
+      bindtap="onSelect"
+      style="animation-delay: {{item.delay}}ms"
+    >
+      <view class="quiz-icon-wrapper" style="background: {{item.gradient}}">
+        <text class="quiz-icon">{{item.icon}}</text>
+      </view>
+      <view class="quiz-content">
+        <text class="quiz-name">{{item.name}}</text>
+        <text class="quiz-desc">{{item.desc}}</text>
+      </view>
+      <view class="quiz-arrow">
+        <text>→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部协议 -->
+  <view class="footer">
+    <text class="agreement">继续使用即表示同意 <text class="link">《用户协议》</text> <text class="link">《隐私政策》</text></text>
+  </view>
+</view>

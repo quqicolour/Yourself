@@ -1,0 +1,19 @@
+import type { QuizType, StartQuizRes, SubmitQuizReq, QuizResult } from '../types/quiz';
+
+const quizEngine = require('../logic/quizEngine');
+
+export async function startQuiz(type: QuizType, size: number): Promise<StartQuizRes> {
+  return quizEngine.startQuiz(type, size) as StartQuizRes;
+}
+
+export async function submitQuiz(req: SubmitQuizReq): Promise<QuizResult> {
+  return quizEngine.submitQuiz(req) as QuizResult;
+}
+
+export function exportResultText(result: QuizResult): { ok: boolean; filePath?: string; text: string; error?: string } {
+  return quizEngine.exportResultText(result);
+}
+
+export function resultToText(result: QuizResult): string {
+  return quizEngine.resultToText(result);
+}
